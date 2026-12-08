@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff8ed">
+<meta name="description" content="Play 100 Answers, a fun Cantonese family card game. Learn Cantonese, play together and keep the conversations going.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cantonese4Parents">
+<meta property="og:title" content="100 Answers 百答 | Cantonese4Parents">
+<meta property="og:description" content="A playful Cantonese card game for families. Learn Cantonese, play together and keep the conversations going.">
+<meta property="og:image" content="https://cantonese4parents.github.io/cantonese-game-collection/assets/100-answers-card.webp">
+<meta property="og:url" content="https://cantonese4parents.github.io/cantonese-game-collection/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="100 Answers 百答 | Cantonese4Parents">
+<meta name="twitter:description" content="A playful Cantonese card game for families.">
+<meta name="twitter:image" content="https://cantonese4parents.github.io/cantonese-game-collection/assets/100-answers-card.webp">
+
+<meta name="description" content="Play 100 Answers, a fun Cantonese family card game. Learn Cantonese, play together and keep the conversations going.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cantonese4Parents">
+<meta property="og:title" content="Cantonese Game Collection | Cantonese4Parents">
+<meta property="og:description" content="A playful Cantonese card game for families. Learn Cantonese, play together and keep the conversations going.">
+<meta property="og:image" content="https://cantonese4parents.github.io/cantonese-game-collection/assets/100-answers-card.webp">
+<meta property="og:url" content="https://cantonese4parents.github.io/cantonese-game-collection/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cantonese Game Collection | Cantonese4Parents">
+<meta name="twitter:description" content="A playful Cantonese card game for families.">
+<meta name="twitter:image" content="https://cantonese4parents.github.io/cantonese-game-collection/assets/100-answers-card.webp">
+
+<title>Cantonese Game Collection | Cantonese4Parents</title>
+<style>
+:root{--ink:#29233d;--muted:#706b7b;--cream:#fff8ed;--white:#fff;--yellow:#ffe17a;--teal:#a8e2dc;--coral:#ffc3ad;--lav:#d8c9f2;--blue:#176b91;--line:#29233d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 5% 12%,#f1e5ff 0 7%,transparent 7.5%),radial-gradient(circle at 96% 34%,#ffedb5 0 6%,transparent 6.5%),var(--cream);color:var(--ink);font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,-apple-system,sans-serif}
+a{color:inherit;text-decoration:none}.shell{max-width:1120px;margin:auto;padding:20px 22px 54px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:1000;letter-spacing:.02em;color:var(--blue);font-size:18px}.brand span{display:block;font-size:10px;letter-spacing:.16em;color:var(--muted);margin-top:4px}.pill{border:1.5px solid var(--ink);background:#fff;border-radius:30px;padding:9px 14px;font-size:12px;font-weight:900;box-shadow:0 3px 0 #ded5e9}
+.hero{margin:24px 0 30px;padding:clamp(22px,5vw,50px);min-height:190px;display:flex;align-items:center;border:2px solid var(--ink);border-radius:34px;background:linear-gradient(110deg,#fff0a8 0%,#ffe8ad 48%,#f6d5e9 100%);position:relative;overflow:hidden;box-shadow:0 7px 0 #d8c9e9}
+.hero-inner{position:relative;z-index:1;max-width:760px}.eyebrow{font-size:11px;font-weight:1000;letter-spacing:.16em;color:#745a8d}
+.hero h1{font-size:clamp(39px,7vw,70px);line-height:.99;margin:12px 0;letter-spacing:-.05em}.hero p{display:none}
+.hero-cta{display:none}
+.hero-art{display:none}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:32px 0 16px}.section-head h2{font-size:27px;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.game{border:2px solid var(--ink);border-radius:26px;padding:18px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 5px 0 #d8c9e9;transition:transform .15s,box-shadow .15s}
+.game:hover{transform:translateY(-3px);box-shadow:0 9px 0 #d8c9e9}.notify:hover{transform:none;box-shadow:0 5px 0 #d8c9e9}.notify{grid-column:1/-1;background:#fff;border-style:dashed;min-height:unset}.notify .game-content{max-width:100%;width:100%}.notify-form{display:grid;grid-template-columns:1fr auto;gap:8px;max-width:620px}.notify-form label,.notify-form small{grid-column:1/-1}.notify-form input{min-width:0;border:1.5px solid var(--ink);border-radius:12px;padding:12px;font:inherit}.notify-btn{border:2px solid var(--ink);border-radius:12px;background:#ffe17a;padding:10px 15px;font-weight:900;font:inherit}.notify-form small{color:var(--muted);font-size:11px}.game.available{background:#fff0a8}.game.escape{background:#bde9e2}.game.mini{background:#ffd7c7}.game.feelings{background:#e4dafa}
+.game-content{position:relative;z-index:1;max-width:68%}.game-art{position:absolute;right:-3px;bottom:8px;width:42%;height:66%;object-fit:contain;mix-blend-mode:multiply}
+.game-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.status{font-size:10px;font-weight:1000;letter-spacing:.05em;text-transform:uppercase;background:#ffffffd9;border:1px solid #29233d;border-radius:30px;padding:7px 9px}
+.game h3{font-size:29px;margin:16px 0 2px}.game .en{font-size:14px;font-weight:900;color:#514b5e}.game p{font-size:13px;line-height:1.5;color:#514b5e;margin:10px 0 16px}
+.launch{font-weight:1000;font-size:14px;position:relative;z-index:1}.launch span{font-size:20px;margin-left:5px}
+.note{margin-top:28px;padding:18px 20px;border:2px solid var(--ink);background:#fff;border-radius:22px;display:flex;gap:14px;align-items:center;box-shadow:0 4px 0 #d8c9e9}.note img{width:100px;height:88px;object-fit:contain}.note strong{display:block;margin-bottom:4px}.note p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.howto{margin-top:34px}.howto-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.howto-grid article{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:16px;box-shadow:0 4px 0 #d8c9e9}.howto-grid strong{display:block;color:var(--blue);margin-bottom:7px}.howto-grid p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.footer{text-align:center;margin-top:32px;color:#827b8b;font-size:12px;line-height:1.7}.footer a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:680px){.shell{padding:14px 13px 38px}.howto-grid{grid-template-columns:1fr}.top{align-items:flex-start}.hero{margin-top:20px;padding:22px 20px;min-height:160px}.hero-art{width:75%;height:210px;right:0;bottom:-4px}.grid{grid-template-columns:1fr}.game{min-height:220px}.game-content{max-width:72%}.game-art{width:42%;height:62%}.section-head{align-items:flex-start;flex-direction:column}.pill{font-size:10px}.note img{width:75px}}
+</style>
+<style id="toca-world-refresh">
+:root{--world-blue:#79d4f2;--world-sky:#bceeff;--world-ink:#20334c;--world-green:#43b66b;--world-pink:#ef4ca5;--world-orange:#ff9b37}
+*{box-sizing:border-box}
+body{background:linear-gradient(180deg,#7fd6f4 0%,#b9edfa 34%,#e4f4e9 70%,#fff9e9 100%);color:var(--world-ink);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(circle at 7% 13%,#fff 0 5px,transparent 6px),radial-gradient(circle at 88% 8%,#fff9 0 8px,transparent 9px),radial-gradient(circle at 76% 29%,#fff 0 4px,transparent 5px),radial-gradient(circle at 17% 38%,#fff9 0 6px,transparent 7px),radial-gradient(circle at 94% 54%,#fff 0 5px,transparent 6px);background-size:210px 190px}
+.shell{max-width:1100px;padding:22px 22px 48px}
+.top{align-items:center}
+.brand{color:#164e70;font-weight:1000}
+.pill{background:#fff;border:3px solid #fff;border-radius:30px;box-shadow:0 5px 0 #72b6c4;color:#416276}
+.hero{position:relative;overflow:hidden;min-height:330px;border:5px solid #fff;border-radius:38px;background:linear-gradient(135deg,#9ce5ff,#76d3f4 55%,#a4e8d6);box-shadow:0 9px 0 #6fb6c5,0 18px 25px #355a6b20;padding:clamp(26px,6vw,58px)}
+.hero:before{content:"✦　·　✧　　✦　·　✧";position:absolute;inset:18px 20px auto;color:#fff;font-size:26px;letter-spacing:15px;opacity:.9}
+.hero:after{content:"";position:absolute;right:2%;bottom:5%;width:min(36%,300px);height:78%;background:url("assets/100-answers-logo.webp") center/contain no-repeat;filter:drop-shadow(0 7px 4px #24546b25)}
+.hero-inner{position:relative;z-index:1;max-width:57%}
+.eyebrow{display:inline-block;background:#fff;border:2px solid #fff;border-radius:30px;padding:7px 13px;color:#2580a1;font-weight:1000;letter-spacing:.12em}
+.hero h1{font-size:clamp(42px,7vw,76px);line-height:.98;color:#164d70;text-shadow:0 3px #fff;letter-spacing:-.04em}
+.section-head{margin:38px 4px 20px}
+.section-head h2{color:#315d69;font-size:clamp(27px,4vw,35px)}
+.section-head p{color:#527581;font-weight:700}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.game{position:relative;border:4px solid #fff;border-radius:30px;min-height:300px;padding:22px;box-shadow:0 7px 0 #a7c9c4,0 12px 20px #33576b18;transition:transform .16s,box-shadow .16s}
+a.game:hover{transform:translateY(-4px) rotate(-.3deg);box-shadow:0 11px 0 #a7c9c4,0 18px 25px #33576b20}
+.game.available{background:linear-gradient(145deg,#fff0a0,#ffe3a9)}
+.game.escape{background:linear-gradient(145deg,#a9e9cb,#e0f8e8)}
+.game.mini{background:linear-gradient(145deg,#ffcfb9,#fff0d8)}
+.game.feelings{background:linear-gradient(145deg,#e1ccff,#f7e9ff)}
+.game-content{max-width:66%}
+.game h3{font-size:clamp(26px,4vw,36px);color:#203f5b}
+.game .en{font-weight:900;color:#3f6c7a}
+.game p{line-height:1.55;color:#536a78}
+.game-art{width:42%;height:65%;right:0;bottom:12px;object-fit:contain;filter:drop-shadow(0 8px 5px #34505b25)}
+.status{background:#fff;border:2px solid #fff;border-radius:24px;color:#32845e;font-weight:900}
+.launch{border-radius:25px;background:#fff;color:#254b60;border:2px solid #fff;box-shadow:0 4px 0 #c3d6ce;font-weight:1000}
+.notify{background:linear-gradient(135deg,#fff,#fff4d6);border:4px dashed #f2a7bd;min-height:unset}
+.notify:hover{transform:none;box-shadow:0 7px 0 #a7c9c4,0 12px 20px #33576b18}
+.notify h3{color:#d14d91}
+.notify-form input{border:2px solid #d8cbdc;border-radius:16px}
+.notify-btn{background:#ef4ca5;color:#fff;border:3px solid #fff;box-shadow:0 4px 0 #b62f79;border-radius:20px}
+.footer{color:#53717b;font-weight:700;line-height:1.9}
+@media(max-width:650px){.shell{padding:12px 12px 34px}.hero{min-height:250px;border-radius:28px}.hero-inner{max-width:58%;padding-right:8px}.hero:after{width:34%;height:66%;right:3%;bottom:8%}.hero h1{font-size:clamp(34px,8.5vw,50px)}.grid{grid-template-columns:1fr;gap:16px}.game{min-height:240px}.game-content{max-width:68%}.game-art{width:38%;height:62%}.section-head{margin-top:30px}.notify-form{grid-template-columns:1fr}.notify-form label,.notify-form small{grid-column:1}.notify-btn{min-height:48px}}
+</style>
+</head>
+<body><div class="shell">
+<header class="top"><div class="brand">Cantonese4Parents<span>CONNECT · PLAY · LEARN</span></div><div class="pill">廣東話遊戲集合</div></header>
+<section class="hero"><div class="hero-inner"><div class="eyebrow">WELCOME TO YOUR FAMILY PLAYGROUND</div><h1>Let's play<br>in Cantonese!</h1></div></section>
+<div class="section-head"><div><h2>Choose your game</h2><p>揀個遊戲，一齊玩啦！</p></div><div class="pill">A growing collection · 陸續增加中</div></div>
+<main class="grid">
+<a class="game available" href="100-answers.html"><div class="game-content"><div class="game-top"><div class="status">Playable sample demo</div></div><h3>百答</h3><div class="en">100 Answers</div><p>Pick a category, add a clue and see how many answers your family can come up with.</p></div><img class="game-art" src="assets/100-answers-card.webp" alt="Children playing 100 Answers with colourful cards"><div class="launch">Play 100 Answers <span>↗</span></div></a>
+<section class="game notify" aria-labelledby="notify-title"><div class="game-content"><div class="game-top"><div class="status">More games on the way</div></div><h3 id="notify-title">想第一時間知道？</h3><div class="en">Tell me when it's out</div><p>New Cantonese games and family activities are on the way. Leave your email to hear when they're ready.</p><form id="notifyForm" class="notify-form"><label for="notifyEmail">Email address｜電郵地址</label><input id="notifyEmail" type="email" placeholder="you@example.com" required><button type="submit" class="notify-btn">Notify me｜通知我</button><small id="notifyStatus" aria-live="polite">Email signup connection will be activated once the mailing-list service is selected.</small></form></div></section>
+</main>
+<footer class="footer">© 2026 Cantonese4Parents. All rights reserved.<br><a href="https://www.Cantonese4Parents.com" target="_blank" rel="noopener">www.Cantonese4Parents.com</a><br><a href="https://www.instagram.com/Cantonese4Parents/" target="_blank" rel="noopener">Instagram @Cantonese4Parents</a></footer>
+</div><script>
+document.getElementById("notifyForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ document.getElementById("notifyStatus").textContent="Thanks! The email signup isn't connected yet. Please check back soon.｜多謝！電郵登記功能稍後開放。";
+});
+</script></body></html>
