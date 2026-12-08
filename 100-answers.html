@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef7fa">
+<title>百答 100 Answers</title>
+<style>
+:root{--navy:#173b5b;--ink:#24364f;--muted:#68788a;--paper:#fff;--bg:#edf7fb;--yellow:#f5df62;--teal:#20b8c9;--orange:#f6bd82;--line:#c9dce5;--purple:#8979e8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,-apple-system,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:14px;padding:12px 16px;font-weight:800;color:var(--navy);background:#f3f0e8}button:disabled{opacity:.4;cursor:not-allowed}
+.wrap{max-width:760px;margin:auto;padding:18px 14px 38px}.collection-nav{display:flex;justify-content:flex-start;margin:0 0 12px}.collection-nav a{display:inline-flex;padding:9px 13px;border-radius:30px;background:#fff;border:1px solid var(--line);color:var(--navy);font-size:13px;font-weight:800;text-decoration:none}.brand{text-align:center;margin:8px auto 18px}.brand .logo{width:min(100%,390px);max-height:245px;object-fit:contain;display:block;margin:0 auto 12px}.brand h1{font-size:clamp(30px,7vw,42px);margin:0;color:#174f7a}.brand p{margin:7px 0;color:var(--muted);line-height:1.5}.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 8px 22px #173b5b12}
+h2{margin:0 0 8px;font-size:24px;color:var(--navy)}.sub{margin:0 0 18px;color:var(--muted);line-height:1.5}
+.decklist{display:grid;gap:12px}.deck{padding:19px;text-align:left;border:2px solid var(--line);background:#fff;border-radius:18px;width:100%;font-size:21px}.deck small{display:block;font-size:14px;font-weight:600;margin-top:5px;color:var(--muted)}.deck.active{border-color:var(--yellow);background:#fffbea}.deck.disabled{opacity:.55;cursor:not-allowed;background:#f6f8f9}
+.primary{background:#1b8eaa;color:white}.secondary{background:#f4f0e7}.backline{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px}.tag{font-size:12px;background:#f3f0e8;border-radius:30px;padding:8px 11px;color:#566579}
+.mode{display:block;width:100%;text-align:left;padding:18px;border:2px solid var(--navy);border-radius:20px;margin:12px 0;color:var(--navy)}.mode.yellow{background:var(--yellow)}.mode.teal{background:var(--teal)}.mode.orange{background:var(--orange)}.mode strong{font-size:22px;display:block}.mode span{display:block;font-size:15px;font-weight:700;margin-top:7px}.mode small{display:block;font-size:14px;margin-top:8px;line-height:1.45}
+label{display:block;font-weight:800;margin:16px 0 7px}.inputrow{display:flex;gap:8px}.inputrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;background:white}.players{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{background:#f1f5f7;border-radius:30px;padding:8px 12px;font-size:14px}.chip button{padding:0 0 0 8px;background:none;font-size:17px}.targets{display:flex;gap:8px;flex-wrap:wrap}.target input{position:absolute;opacity:0}.target span{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:white}.target input:checked+span{background:#fff4c5;border-color:#d5a42b}.full{width:100%;margin-top:18px}.error{color:#b33;font-size:13px;min-height:18px;margin-top:8px}.reading-options{background:#f5f8fa;border:1px solid var(--line);border-radius:15px;padding:12px;margin-top:8px}.reading-toggle{display:flex;align-items:flex-start;gap:10px;margin:0;cursor:pointer}.reading-toggle input{width:20px;height:20px;accent-color:#147c9e;margin-top:2px}.reading-toggle span{display:block}.reading-toggle strong{display:block}.reading-toggle small{display:block;font-weight:500;color:var(--muted);line-height:1.4;margin-top:4px}.reading-options .hint{margin:10px 0 0}
+.gamehead{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:14px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gamecard{min-height:205px;padding:17px;border-radius:22px;border:3px solid var(--navy);display:flex;flex-direction:column;justify-content:space-between}.category{background:var(--yellow)}.clue{background:var(--teal)}.eyebrow{font-size:12px;font-weight:900;letter-spacing:.08em}.cardtext{font-size:clamp(22px,5vw,32px);font-weight:900;line-height:1.25;white-space:pre-line;overflow-wrap:anywhere}.jyutping{display:block;font-size:12px;line-height:1.35;font-weight:600;letter-spacing:.015em;color:#a6a6a6;margin:0 0 5px}.card-english{display:block;font-size:14px;line-height:1.35;font-weight:700;color:#526579;margin-top:7px}.challenge-jyutping{font-size:12px;color:#a6a6a6;font-weight:600;margin:3px 0 8px}.stroke-help{background:#fff;border:1px solid #e8c99f;border-radius:13px;padding:12px;margin-top:12px;font-size:14px;line-height:1.5}.stroke-help strong{color:#8a4b20}.example-good{color:#27754c;font-weight:800}.example-no{color:#a64c4c;font-weight:800}
+.scoreboard{margin-top:18px}.scoreboard h3{margin:0 0 8px}.score-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:7px 0;background:#fff}.player{font-weight:800;flex:1}.score{font-size:20px;font-weight:900}.award{padding:9px 11px;font-size:13px}.award:disabled{background:#e5edf0}.actions{display:flex;gap:10px;margin-top:16px}.actions button{flex:1;min-height:54px}.hint{font-size:13px;line-height:1.5;color:var(--muted)}
+.challenge-picks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.challenge-pick{border:2px solid var(--navy);border-radius:18px;min-height:108px;padding:16px;text-align:left;color:var(--navy)}.challenge-pick:nth-child(1){background:#f7c4b8;border-color:#c96e5b}.challenge-pick:nth-child(2){background:#b9dcf4;border-color:#4c91c3}.challenge-pick:nth-child(3){background:#c8e8cf;border-color:#5a9b70}.challenge-pick:nth-child(4){background:#f6df82;border-color:#c19b2d}.challenge-pick .question{font-size:28px;font-weight:900}.challenge-pick small{display:block;margin-top:6px}.challenge{background:#fff3e5;border:2px solid #e8a96c;border-radius:18px;padding:16px;margin:14px 0}.challenge h3{margin:0 0 8px}.challenge p{margin:7px 0;line-height:1.5}.timer{font-size:34px;font-weight:900;color:#b85d27}.champion{text-align:center;background:#fff6d9;border:2px solid #e4c66a;border-radius:18px;padding:18px;margin-bottom:14px}.footer{text-align:center;color:var(--muted);font-size:12px;margin:18px 0}
+@media(max-width:520px){.wrap{padding:12px 10px 30px}.panel{padding:16px}.cards{gap:8px}.gamecard{min-height:175px;padding:12px}.cardtext{font-size:22px}.jyutping{font-size:11px}.card-english{font-size:12px}.actions{gap:8px}.actions button{font-size:14px;padding:10px 8px}.brand .logo{max-height:200px}}
+
+/* Illustrated Cantonese4Parents app styling */
+body{background:radial-gradient(circle at 8% 4%,#f7e8ff 0 9%,transparent 10%),radial-gradient(circle at 95% 15%,#fff0c8 0 8%,transparent 9%),#fff9f0}
+.wrap{max-width:820px}
+.collection-nav a{box-shadow:0 3px 0 #d8d0e8}
+.brand .logo{width:min(100%,360px);max-height:250px;border-radius:22px;mix-blend-mode:multiply}
+.brand h1{font-size:clamp(32px,7vw,46px);letter-spacing:-.03em}
+.panel{border:2px solid #29233d;border-radius:28px;box-shadow:0 7px 0 #d8c9e9,0 14px 28px #29233d10}
+.deck{border:2px solid #29233d;border-radius:22px;box-shadow:0 4px 0 #e4d8e9;position:relative;overflow:hidden;padding-left:88px;min-height:88px}
+.deck:before{content:"";position:absolute;left:13px;top:50%;transform:translateY(-50%);width:62px;height:62px;background:url("assets/deck-original.png") center/contain no-repeat}
+.deck:nth-child(2):before{background-image:url("assets/deck-intermediate.png")}
+.deck:nth-child(3):before{background-image:url("assets/deck-feelings.png")}
+.deck.active{background:#fff2a8;border-color:#29233d;box-shadow:0 4px 0 #d6b84b}
+.primary{background:#147c9e;box-shadow:0 4px 0 #0d526b;color:#fff}
+button{transition:transform .12s,filter .12s}
+button:active{transform:translateY(2px)}
+.mode{border-width:2px;box-shadow:0 4px 0 #29233d}
+.gamecard{border-width:3px;border-radius:26px;box-shadow:0 5px 0 #29233d}
+.challenge{border:2px solid #29233d;border-radius:22px;box-shadow:0 4px 0 #e9c6a7}
+.score-row{border:1.5px solid #d7d0e4;border-radius:17px}
+.champion{border:2px solid #29233d;border-radius:24px}
+.stroke-help{border:2px dashed #e1b86b;background:#fffaf0}
+.footer{line-height:1.7}.footer a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:520px){.brand .logo{max-height:220px}.deck{padding-left:82px}.deck:before{width:56px;height:56px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="collection-nav"><a href="index.html">← Cantonese Game Collection｜返回遊戲集合</a></nav>
+<header class="brand">
+<img class="logo" src="assets/100-answers-logo.jpeg" alt="百答 100 Answers illustrated logo">
+<h1>百答 100 Answers</h1>
+<p>Learn Cantonese. Play together. Keep the conversations going.</p><span class="tag">KICKSTARTER SAMPLE DEMO｜試玩示範</span>
+</header>
+<main id="app">
+  <section class="panel"><h2>Choose your deck</h2><p class="sub">Pick a deck and play together.</p>
+  <div class="decklist">
+    <button class="deck active" id="original">Original｜原版 <small>Quick, everyday Cantonese prompts · Sample cards</small></button>
+    <button class="deck" id="intermediate">Intermediate｜進階版 <small>A little more challenging · Sample cards</small></button>
+    <button class="deck" id="feeling">Feeling｜感受版 <small>Explore feelings and family conversations · Sample cards</small></button>
+  </div></section>
+</main>
+<div class="footer">A small playable sample · Not the full decks<br>少量示範卡牌 · 並非完整卡組<br><br>© 2026 Cantonese4Parents. All rights reserved.<br><a href="https://www.Cantonese4Parents.com" target="_blank" rel="noopener">www.Cantonese4Parents.com</a> · <a href="https://www.instagram.com/Cantonese4Parents/" target="_blank" rel="noopener">Instagram @Cantonese4Parents</a></div>
+</div>
+<script>
+(function(){
+"use strict";
+const decks={
+original:{label:"ORIGINAL｜原版",categories:["食物 Food","動物 Animals","屋企用品 Household items","交通工具 Transportation","香港地方 Places in Hong Kong","水果 Fruit"],clues:["講出三樣你最鍾意嘅嘢\nName 3 things you love","講出三樣紅色嘅嘢\nName 3 red things","講出三樣你喺屋企搵到嘅嘢\nName 3 things you can find at home","講出三樣可以帶出街嘅嘢\nName 3 things you can take outside","講出三樣細個成日玩嘅嘢\nName 3 things you played with as a child","講出三樣圓形嘅嘢\nName 3 round things"]},
+intermediate:{label:"INTERMEDIATE｜進階版",categories:["香港街道 Hong Kong streets","學校用品 School supplies","家居電器 Home appliances","節日 Festivals","工作職業 Jobs","旅行用品 Travel items"],clues:["講出三樣要排隊先買到嘅嘢\nName 3 things people queue up to buy","講出三樣落雨天會用到嘅嘢\nName 3 things you use on a rainy day","講出三樣可以重用嘅物品\nName 3 reusable items","講出三樣令你諗起香港嘅嘢\nName 3 things that remind you of Hong Kong","講出三樣出門口前要檢查嘅嘢\nName 3 things to check before leaving home","講出三樣可以令等候時間冇咁悶嘅嘢\nName 3 things that make waiting less boring"]},
+feeling:{label:"FEELING｜感受版",categories:["開心 Happy","緊張 Nervous","失望 Disappointed","自豪 Proud","掛住 Missing someone","安心 Relieved"],clues:["講出三樣令你開心嘅事\nName 3 things that make you happy","講出三樣你緊張嗰陣會做嘅事\nName 3 things you do when you feel nervous","講出三樣可以安慰朋友嘅說話\nName 3 comforting things to say to a friend","講出三樣令你覺得被人明白嘅事\nName 3 things that help you feel understood","講出三樣你為自己感到自豪嘅事\nName 3 things you feel proud of","講出三樣令你掛住一個人嘅事\nName 3 things that remind you of someone"]}
+};
+let selectedDeck="original";
+function deckData(){return decks[selectedDeck];}
+const challenges=[
+{name:"Timer｜計時卡",zh:"你有 10 秒時間，盡量講出最多啱嘅答案！",en:"You have 10 seconds to say as many correct answers as you can!",timer:true},
+{name:"Reverse｜倒轉講",zh:"答案要倒轉講。",en:"Say each answer in reverse order.",timer:false},
+{name:"Fingers｜手指卡",zh:"每個答案有幾多個中文字，就舉起幾隻手指。",en:"Count the Chinese characters in your answer. Hold up one finger for each character.",timer:false},
+{name:"Both Languages｜中英雙語",zh:"每個答案都要用廣東話同英文講一次。",en:"Give every answer in both Cantonese and English.",timer:false}
+];
+
+const jyutping={
+"食物":"sik6 mat6","動物":"dung6 mat6","屋企用品":"uk1 kei2 jung6 ban2","交通工具":"gaau1 tung1 gung1 geoi6","香港地方":"hoeng1 gong2 dei6 fong1","水果":"seoi2 gwo2",
+"香港街道":"hoeng1 gong2 gaai1 dou6","學校用品":"hok6 haau6 jung6 ban2","家居電器":"gaa1 geoi1 din6 hei3","節日":"zit3 jat6","工作職業":"gung1 zok3 zik1 jip6","旅行用品":"leoi5 hang4 jung6 ban2",
+"開心":"hoi1 sam1","緊張":"gan2 zoeng1","失望":"sat1 mong6","自豪":"zi6 hou4","掛住":"gwaa3 zyu6","安心":"on1 sam1",
+"講出三樣你最鍾意嘅嘢":"gong2 ceot1 saam1 joeng6 nei5 zeoi3 zung1 ji3 ge3 je5",
+"講出三樣紅色嘅嘢":"gong2 ceot1 saam1 joeng6 hung4 sik1 ge3 je5",
+"講出三樣你喺屋企搵到嘅嘢":"gong2 ceot1 saam1 joeng6 nei5 hai2 uk1 kei2 wan2 dou2 ge3 je5",
+"講出三樣可以帶出街嘅嘢":"gong2 ceot1 saam1 joeng6 ho2 ji5 daai3 ceot1 gaai1 ge3 je5",
+"講出三樣細個成日玩嘅嘢":"gong2 ceot1 saam1 joeng6 sai3 go3 seng4 jat6 waan2 ge3 je5",
+"講出三樣圓形嘅嘢":"gong2 ceot1 saam1 joeng6 jyun4 jing4 ge3 je5",
+"講出三樣要排隊先買到嘅嘢":"gong2 ceot1 saam1 joeng6 jiu3 paai4 deoi6 sin1 maai5 dou2 ge3 je5",
+"講出三樣落雨天會用到嘅嘢":"gong2 ceot1 saam1 joeng6 lok6 jyu5 tin1 wui5 jung6 dou2 ge3 je5",
+"講出三樣可以重用嘅物品":"gong2 ceot1 saam1 joeng6 ho2 ji5 cung4 jung6 ge3 mat6 ban2",
+"講出三樣令你諗起香港嘅嘢":"gong2 ceot1 saam1 joeng6 ling6 nei5 nam2 hei2 hoeng1 gong2 ge3 je5",
+"講出三樣出門口前要檢查嘅嘢":"gong2 ceot1 saam1 joeng6 ceot1 mun4 hau2 cin4 jiu3 gim2 caa4 ge3 je5",
+"講出三樣可以令等候時間冇咁悶嘅嘢":"gong2 ceot1 saam1 joeng6 ho2 ji5 ling6 dang2 hau6 si4 gaan3 mou5 gam3 mun6 ge3 je5",
+"講出三樣令你開心嘅事":"gong2 ceot1 saam1 joeng6 ling6 nei5 hoi1 sam1 ge3 si6",
+"講出三樣你緊張嗰陣會做嘅事":"gong2 ceot1 saam1 joeng6 nei5 gan2 zoeng1 go2 zan6 wui5 zou6 ge3 si6",
+"講出三樣可以安慰朋友嘅說話":"gong2 ceot1 saam1 joeng6 ho2 ji5 on1 wai3 pang4 jau5 ge3 syut3 waa6",
+"講出三樣令你覺得被人明白嘅事":"gong2 ceot1 saam1 joeng6 ling6 nei5 gok3 dak1 bei6 jan4 ming4 baak6 ge3 si6",
+"講出三樣你為自己感到自豪嘅事":"gong2 ceot1 saam1 joeng6 nei5 wai6 zi6 gei2 gam2 dou3 zi6 hou4 ge3 si6",
+"講出三樣令你掛住一個人嘅事":"gong2 ceot1 saam1 joeng6 ling6 nei5 gwaa3 zyu6 jat1 go3 jan4 ge3 si6"
+};
+function bilingualCard(raw,kind){
+ const lines=String(raw).split("\\n");
+ if(kind==="category"){
+   const first=lines[0].split(" ")[0], en=lines[0].slice(first.length).trim();
+   return `<div class="jyutping">${esc(jyutping[first]||"")}</div><div class="cardtext">${esc(first)}</div><div class="card-english">${esc(en)}</div>`;
+ }
+ const zh=lines[0], en=lines.slice(1).join(" ");
+ return `<div class="jyutping">${esc(jyutping[zh]||"")}</div><div class="cardtext">${esc(zh)}</div><div class="card-english">${esc(en)}</div>`;
+}
+
+const app=document.getElementById("app");
+let players=[],target=3,scores=[],mode="two",round=0,awarded=false,winner=-1,challengeIndex=null,revealed=false,timerId=null,seconds=10,autoRead=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
+function speakCantonese(text){
+ if(!("speechSynthesis" in window)||!text)return;
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang="zh-HK"; utterance.rate=0.88;
+ const voices=window.speechSynthesis.getVoices();
+ const voice=voices.find(v=>/^zh-HK/i.test(v.lang))||voices.find(v=>/^yue/i.test(v.lang))||voices.find(v=>/^zh-TW/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang));
+ if(voice)utterance.voice=voice;
+ window.speechSynthesis.speak(utterance);
+}
+function currentCardSpeech(){
+ const d=deckData(), ci=round%d.categories.length, qi=round%d.clues.length;
+ const category=String(d.categories[ci]).split("\\n")[0].split(" ")[0];
+ const clue=String(d.clues[qi]).split("\\n")[0];
+ let spoken=mode==="one"?category:category+"。"+clue;
+ if(mode==="advanced"&&challengeIndex!==null&&challenges[challengeIndex])spoken+="。"+challenges[challengeIndex].zh;
+ return spoken;
+}
+function readCurrentCards(){speakCantonese(currentCardSpeech());}
+function applyDeckTheme(){
+ const palettes={original:"#20b8c9",intermediate:"#c9b8ee",feeling:"#f4a58f"};
+ document.documentElement.style.setProperty("--teal",palettes[selectedDeck]||palettes.original);
+}
+
+function home(){stopTimer();if("speechSynthesis" in window)window.speechSynthesis.cancel();app.innerHTML=`<section class="panel"><h2>Choose your deck｜選擇卡組</h2><p class="sub">Each deck includes a small selection of sample cards for this demo.<br>每副卡組都只包括少量示範卡牌。</p><div class="decklist"><button class="deck ${selectedDeck==='original'?'active':''}" id="original">Original｜原版 <small>Quick, everyday Cantonese prompts</small></button><button class="deck ${selectedDeck==='intermediate'?'active':''}" id="intermediate">Intermediate｜進階版 <small>A little more challenging</small></button><button class="deck ${selectedDeck==='feeling'?'active':''}" id="feeling">Feeling｜感受版 <small>Explore feelings and conversations</small></button></div></section>`;["original","intermediate","feeling"].forEach(id=>$(id).onclick=()=>{selectedDeck=id;deckHome();});}
+function deckHome(){stopTimer();if("speechSynthesis" in window)window.speechSynthesis.cancel();app.innerHTML=`<section class="panel"><div class="backline"><button class="secondary" id="back">← Back to decks｜返回卡組</button><span class="tag">${deckData().label}</span></div><h2>Ready to Play?｜準備好未？</h2><p class="sub">Choose a level to play, or open the "How to Play" guide if you need a quick explanation.<br>揀一種玩法開始玩；如果想睇玩法介紹，可以撳「How to Play」。</p><button class="secondary full" id="help">How to Play｜玩法介紹　＋</button><div id="guide" hidden><div class="stroke-help"><strong>1. Choose how to play｜揀玩法</strong><br><b>One Card｜單卡玩法：</b> Look at one card. Say as many answers as you can!<br>睇一張卡，講出你諗到嘅答案！<br><br><b>Two Cards｜雙卡玩法：</b> Look at two cards. Say answers that match BOTH cards!<br>睇兩張卡，講出同時符合兩張卡嘅答案！<br><br><b>Advanced｜挑戰玩法：</b> The game will show four challenge cards. You can't choose your own card. The game will give you one!<br>遊戲會顯示四張挑戰卡，但唔可以自己揀，遊戲會隨機分配一張！</div><div class="stroke-help"><strong>2. Add players and pick a winning score｜加入玩家同揀分數</strong><br>Play with 2 to 8 players. Choose 3, 5 or 10 points to win.<br>可以 2 至 8 個人一齊玩，再揀 3 分、5 分或者 10 分做目標。</div><div class="stroke-help"><strong>3. Play and score points｜開始玩同攞分</strong><br>Everyone calls out their answers. The fastest player with a correct answer gets 1 point. You can skip a card if you want!<br>大家一齊講答案。最快講出啱嘅答案，就可以攞 1 分！唔想玩嗰張卡，亦可以跳過。</div><div class="stroke-help"><strong>4. Reach the target and win!｜最先達標就勝出！</strong><br>The first player to reach the winning score wins the game!<br>最先攞到目標分數嘅玩家就贏啦！</div></div><button class="primary full" id="start">Choose the Level to Play｜選擇遊戲難度</button></section>`;$("back").onclick=home;$("help").onclick=()=>{const guide=$("guide");guide.hidden=!guide.hidden;$("help").textContent=guide.hidden?"How to Play｜玩法介紹　＋":"Hide How to Play｜收起玩法介紹　−";};$("start").onclick=chooseMode;}
+function howToPlay(){deckHome();const g=$("guide");if(g){g.hidden=false;$("help").textContent="Hide How to Play｜收起玩法介紹　−";}}
+function howToPlay(){stopTimer();app.innerHTML=`<section class="panel"><div class="backline"><button class="secondary" id="back">← Back to decks｜返回卡組</button><span class="tag">${deckData().label}</span></div><h2>How to Play｜玩法介紹</h2><p class="sub">A simple game to get everyone thinking, speaking and laughing together.<br>玩法簡單，最緊要大家一齊諗、一齊講、一齊笑！</p><div class="stroke-help"><strong>1. Choose your way to play｜揀玩法</strong><br><b>One Card｜單卡玩法：</b> Use the category card and name as many answers as you can.<br>睇住類別卡，諗吓有幾多個答案。<br><br><b>Two Cards｜雙卡玩法：</b> Combine the category and clue cards to come up with answers that fit both.<br>將類別卡同提示卡夾埋一齊，諗出符合兩張卡嘅答案。<br><br><b>Advanced｜挑戰玩法：</b> Add a fun challenge to make the round trickier.<br>加多一個挑戰，令遊戲更刺激。</div><div class="stroke-help"><strong>2. Add players and choose a winning score｜加入玩家同設定分數</strong><br>Add 2 to 8 players. Choose to play to 3, 5 or 10 points.<br>可以有 2 至 8 位玩家，再揀 3、5 或 10 分勝出。</div><div class="stroke-help"><strong>3. Play a round｜開始玩</strong><br>Everyone calls out suitable answers. The group decides who wins the round and earns 1 point. You can also skip a card.<br>大家輪流講出啱嘅答案，由大家決定今局邊個勝出，加 1 分；亦可以跳過張卡。</div><div class="stroke-help"><strong>4. Be the first to reach the target｜最先達標就勝出</strong><br>The first player to reach the selected score wins!<br>最先攞到指定分數嘅玩家就係冠軍！</div><button class="primary full" id="continue">Choose How to Play｜繼續揀玩法</button></section>`;$('back').onclick=home;$('continue').onclick=chooseMode;}
+function chooseMode(){if("speechSynthesis" in window)window.speechSynthesis.cancel();app.innerHTML=`<section class="panel"><div class="backline"><button class="secondary" id="back">← Back｜返回</button><span class="tag">${deckData().label}</span></div><h2>Choose How to Play</h2><button class="mode yellow" data-mode="one"><strong>One Card｜單卡玩法</strong><small>Look at the card(s) and name the answers faster.｜睇住張卡，鬥快講出答案。</small></button><button class="mode teal" data-mode="two"><strong>Two Cards｜雙卡玩法</strong><small>Look at the card(s) and name the answers faster.｜睇住兩張卡，鬥快講出答案。</small></button><button class="mode orange" data-mode="advanced"><strong>Advanced｜挑戰玩法</strong><small>Pick a hidden challenge card before each round.｜每局開始前抽一張挑戰卡。</small></button></section>`;$("back").onclick=deckHome;app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;setupScreen();});}
+function setupScreen(){if("speechSynthesis" in window)window.speechSynthesis.cancel();app.innerHTML=`<section class="panel"><div class="backline"><button class="secondary" id="back">← Back｜返回</button><span class="tag">${deckData().label}</span></div><h2>Set Up Your Game｜設定遊戲</h2><p class="sub">Add everyone who is playing, then choose how many points someone needs to win.<br>加入所有玩家，再設定幾多分勝出。</p><label for="newplayer">Players｜玩家</label><div class="inputrow"><input id="newplayer" placeholder="Enter a player name｜輸入玩家名稱" maxlength="22"><button id="add">Add｜加入</button></div><div class="players" id="players"></div><label>First to this many points wins｜最先得到以下分數就勝出</label><div class="targets">${[3,5,10].map(n=>`<label class="target"><input type="radio" name="target" value="${n}" ${n===target?"checked":""}><span>${n} points</span></label>`).join("")}</div><label>Reading Assistance｜讀卡提示</label><div class="reading-options"><label class="reading-toggle"><input type="checkbox" id="autoRead" ${autoRead?"checked":""}><span><strong>Auto Read Aloud｜自動讀出卡片</strong><small>Automatically read each new card aloud.｜每次出新卡時自動讀出內容。</small></span></label><p class="hint">You can also tap “Help Me Read” during the game whenever you need help.｜遊戲期間如果需要幫手讀卡，亦可以隨時撳「幫我讀」。</p></div><div class="error" id="error"></div><button class="primary full" id="start">Start Game｜開始遊戲</button></section>`;
+$("back").onclick=chooseMode;function drawPlayers(){$("players").innerHTML=players.map((p,i)=>`<span class="chip">${esc(p)} <button aria-label="Remove ${esc(p)}" data-remove="${i}">×</button></span>`).join("");app.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{players.splice(Number(b.dataset.remove),1);drawPlayers();});}
+drawPlayers();$("autoRead").onchange=()=>autoRead=$("autoRead").checked;$("add").onclick=addPlayer;$("newplayer").addEventListener("keydown",e=>{if(e.key==="Enter")addPlayer();});function addPlayer(){let v=$("newplayer").value.trim();if(!v)return;if(players.length>=8){$("error").textContent="Up to 8 players.｜最多 8 位玩家。";return;}players.push(v);$("newplayer").value="";drawPlayers();}
+app.querySelectorAll('input[name="target"]').forEach(r=>r.onchange=()=>target=Number(r.value));$("start").onclick=()=>{if(players.length<2){$("error").textContent="Add at least 2 players to start.｜最少要有 2 位玩家先可以開始。";return;}target=Number(app.querySelector('input[name="target"]:checked').value);scores=players.map(()=>0);round=0;awarded=false;winner=-1;challengeIndex=null;revealed=false;gameScreen();};}
+function drawChallengePick(){stopTimer();challengeIndex=Math.floor(Math.random()*challenges.length);app.innerHTML=`<section class="panel"><div class="backline"><button class="secondary" id="back">← Back to setup｜返回設定</button><span class="tag">ADVANCED｜挑戰玩法</span></div><h2>Your challenge is coming!｜準備接受挑戰！</h2><p class="sub">The game will give each player one challenge. You can't choose a card.<br>遊戲會隨機分配一張挑戰卡，玩家唔可以自己揀。</p><div class="challenge-picks">
+<div class="challenge-pick"><div class="question">⏱️</div><strong>Timer｜計時卡</strong><small>10 seconds｜10 秒</small></div>
+<div class="challenge-pick"><div class="question">🔄</div><strong>Reverse｜倒轉講</strong><small>Say it backwards｜倒轉講答案</small></div>
+<div class="challenge-pick"><div class="question">✌️</div><strong>Fingers｜手指卡</strong><small>Count Chinese characters｜數中文字</small></div>
+<div class="challenge-pick"><div class="question">🌐</div><strong>Both Languages｜中英雙語</strong><small>Cantonese and English｜廣東話同英文</small></div>
+</div><button class="primary full" id="continue">Show My Challenge｜睇吓我嘅挑戰</button></section>`;$("back").onclick=setupScreen;$("continue").onclick=gameScreen;}
+function startTimer(){stopTimer();seconds=10;const el=$("timer");if(el)el.textContent=seconds;timerId=setInterval(()=>{seconds--;const t=$("timer");if(t)t.textContent=Math.max(0,seconds);if(seconds<=0)stopTimer();},1000);}
+function gameScreen(){if(mode==="advanced"&&challengeIndex===null){drawChallengePick();return;}if(winner!==-1){finishScreen();return;}const categories=deckData().categories,clues=deckData().clues;const ci=round%categories.length,qi=round%clues.length;let cardMarkup=mode==="one"?`<div class="gamecard category"><div class="eyebrow">YELLOW CARD｜黃色卡</div>${bilingualCard(categories[ci],"category")}</div>`:`<div class="cards"><div class="gamecard category"><div class="eyebrow">YELLOW CARD｜黃色卡</div>${bilingualCard(categories[ci],"category")}</div><div class="gamecard clue"><div class="eyebrow">${selectedDeck==="intermediate"?"LIGHT PURPLE CARD｜淺紫色卡":selectedDeck==="feeling"?"CORAL PINK CARD｜珊瑚粉紅色卡":"TEAL CARD｜藍綠色卡"}</div>${bilingualCard(clues[qi],"clue")}</div></div>`;
+let challengeMarkup=mode==="advanced"?`<div class="challenge"><div class="eyebrow">THIS ROUND'S CHALLENGE｜今局挑戰</div><h3>${challenges[challengeIndex].name}</h3><p><strong>${challenges[challengeIndex].zh}</strong></p>${challengeIndex===2?`<div class="challenge-jyutping">mui5 go3 daap3 on3 zeoi3 siu2 jiu3 jau5 jat1 go3 zung1 man4 zi6, bat1 waak6 siu2 gwo3 ng5 waak6.</div>`:""}<p>${challenges[challengeIndex].en}</p>${challengeIndex===2?`<div class="stroke-help"><strong>Example｜例子</strong><br>蘋果 = 2 characters → Hold up 2 fingers ✌️<br>香蕉 = 2 characters → Hold up 2 fingers ✌️<br>西瓜 = 2 characters → Hold up 2 fingers ✌️<br><br>每個答案有幾多個中文字，就舉幾隻手指。例如「蘋果」有兩個中文字，就舉兩隻手指。</div>`:""}${challenges[challengeIndex].timer?`<div class="timer" id="timer">10</div>`:""}</div>`:"";
+app.innerHTML=`<section class="panel"><div class="gamehead"><button class="secondary" id="back">← Back to setup｜返回設定</button><span class="tag">Round ${round+1}｜第 ${round+1} 局</span><span class="tag">First to ${target}｜${target} 分勝出</span></div>${challengeMarkup}${cardMarkup}<div class="scoreboard"><h3>Scoreboard｜計分板</h3>${players.map((p,i)=>`<div class="score-row"><span class="player">${esc(p)}</span><span class="score">${scores[i]}</span><button class="award" data-award="${i}" ${awarded?"disabled":""}>＋1 Point｜加 1 分</button></div>`).join("")}</div><p class="hint">${awarded?"Point awarded. Continue to the next round.｜已加分，繼續下一局。":"Everyone plays together. Give one point to the winner of this round, or skip the card.｜大家一齊玩，今局勝出者加 1 分，亦可以跳過唔加分。"}</p><div class="actions"><button class="secondary" id="readCard">🔊 Help Me Read｜幫我讀</button><button class="secondary" id="skip">↷ Skip Card｜跳過此卡</button><button class="primary" id="next" ${awarded?"":"disabled"}>Next Card｜下一張卡 →</button></div></section>`;
+$("back").onclick=()=>{stopTimer();setupScreen();};
+$("readCard").onclick=readCurrentCards;
+applyDeckTheme();
+if(autoRead)readCurrentCards();
+app.querySelectorAll("[data-award]").forEach(b=>b.onclick=()=>{
+  if(awarded)return;
+  const i=Number(b.dataset.award);
+  scores[i]++; awarded=true; stopTimer();
+  if(scores[i]>=target){winner=i;finishScreen();return;}
+  const scoreEl=b.parentElement.querySelector(".score");if(scoreEl)scoreEl.textContent=scores[i];
+  app.querySelectorAll("[data-award]").forEach(btn=>btn.disabled=true);
+  const hint=app.querySelector(".hint");if(hint)hint.textContent="Point awarded. Continue to the next round.｜已加分，繼續下一局。";
+  $("next").disabled=false;
+});
+$("skip").onclick=()=>{
+  round++; awarded=false;
+  // In Advanced mode, skipping a prompt does not end the round or change its challenge.
+  if(mode==="advanced"){gameScreen();return;}
+  challengeIndex=null; revealed=false; gameScreen();
+};
+$("next").onclick=()=>{
+  if(!awarded)return;
+  round++; awarded=false; revealed=false;
+  // Keep the same challenge card after every point until the game champion is decided.
+  gameScreen();
+};
+if(mode==="advanced"&&challenges[challengeIndex].timer&&!awarded)startTimer();}
+function finishScreen(){stopTimer();app.innerHTML=`<section class="panel"><div class="champion"><div style="font-size:40px">👑</div><h2>${esc(players[winner])} is the Champion!｜恭喜成為冠軍！</h2><p>Reached ${target} points first.｜最先得到 ${target} 分。</p></div><h3>Final Scores｜最後得分</h3>${players.map((p,i)=>`<div class="score-row"><span class="player">${i===winner?"👑 ":""}${esc(p)} ${i===winner?"CHAMPION":""}</span><span class="score">${scores[i]}</span></div>`).join("")}<button class="primary full" id="again">Play Again｜再玩一次</button><button class="secondary full" id="home">Home｜主頁</button></section>`;$("again").onclick=()=>{scores=players.map(()=>0);round=0;winner=-1;awarded=false;challengeIndex=null;gameScreen();};$("home").onclick=home;}
+["original","intermediate","feeling"].forEach(id=>$(id).onclick=()=>{selectedDeck=id;howToPlay();});
+})();
+</script>
+</body>
+</html>
